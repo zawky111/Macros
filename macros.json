@@ -1,0 +1,698 @@
+{
+  "1": {
+    "actions": [
+      {
+        "type": "mouse_move",
+        "x": 1287,
+        "y": 424,
+        "time": 0.3046762943267822
+      },
+      {
+        "type": "mouse_move",
+        "x": 1280,
+        "y": 428,
+        "time": 0.40954041481018066
+      },
+      {
+        "type": "mouse_move",
+        "x": 1269,
+        "y": 436,
+        "time": 0.510509729385376
+      },
+      {
+        "type": "mouse_move",
+        "x": 1266,
+        "y": 439,
+        "time": 0.6206324100494385
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "d",
+        "time": 0.8580305576324463
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "d",
+        "time": 1.0007872581481934
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "s",
+        "time": 1.0548293590545654
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "d",
+        "time": 1.1888303756713867
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "a",
+        "time": 1.313791036605835
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "d",
+        "time": 1.357783317565918
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "s",
+        "time": 1.4058496952056885
+      },
+      {
+        "type": "mouse_move",
+        "x": 1266,
+        "y": 440,
+        "time": 1.414659023284912
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "d",
+        "time": 1.4517650604248047
+      },
+      {
+        "type": "mouse_move",
+        "x": 1264,
+        "y": 441,
+        "time": 1.454580545425415
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "a",
+        "time": 1.4717447757720947
+      },
+      {
+        "type": "mouse_move",
+        "x": 1264,
+        "y": 444,
+        "time": 1.4745428562164307
+      },
+      {
+        "type": "mouse_move",
+        "x": 1278,
+        "y": 472,
+        "time": 1.5745811462402344
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "a",
+        "time": 1.5797441005706787
+      },
+      {
+        "type": "mouse_move",
+        "x": 1280,
+        "y": 474,
+        "time": 1.580522060394287
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "s",
+        "time": 1.5857329368591309
+      },
+      {
+        "type": "mouse_move",
+        "x": 1283,
+        "y": 476,
+        "time": 1.5865161418914795
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "d",
+        "time": 1.615767478942871
+      },
+      {
+        "type": "mouse_move",
+        "x": 1291,
+        "y": 482,
+        "time": 1.6165533065795898
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "d",
+        "time": 1.7168090343475342
+      },
+      {
+        "type": "mouse_move",
+        "x": 1294,
+        "y": 484,
+        "time": 1.718571424484253
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "a",
+        "time": 1.7247300148010254
+      },
+      {
+        "type": "mouse_move",
+        "x": 1294,
+        "y": 483,
+        "time": 1.7305798530578613
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "s",
+        "time": 1.7367753982543945
+      },
+      {
+        "type": "mouse_move",
+        "x": 1295,
+        "y": 483,
+        "time": 1.7395498752593994
+      },
+      {
+        "type": "mouse_move",
+        "x": 1313,
+        "y": 464,
+        "time": 1.8405025005340576
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "a",
+        "time": 1.84275484085083
+      },
+      {
+        "type": "mouse_move",
+        "x": 1313,
+        "y": 463,
+        "time": 1.8435144424438477
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "d",
+        "time": 1.8567731380462646
+      },
+      {
+        "type": "mouse_move",
+        "x": 1316,
+        "y": 461,
+        "time": 1.8585143089294434
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "s",
+        "time": 1.8607463836669922
+      },
+      {
+        "type": "mouse_move",
+        "x": 1317,
+        "y": 461,
+        "time": 1.8635172843933105
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "s",
+        "time": 1.9477803707122803
+      },
+      {
+        "type": "mouse_move",
+        "x": 1339,
+        "y": 454,
+        "time": 1.9495162963867188
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "a",
+        "time": 1.9627394676208496
+      },
+      {
+        "type": "mouse_move",
+        "x": 1341,
+        "y": 453,
+        "time": 1.9635257720947266
+      },
+      {
+        "type": "mouse_move",
+        "x": 1377,
+        "y": 465,
+        "time": 2.0645039081573486
+      },
+      {
+        "type": "mouse_move",
+        "x": 1398,
+        "y": 477,
+        "time": 2.1645865440368652
+      },
+      {
+        "type": "mouse_move",
+        "x": 1380,
+        "y": 480,
+        "time": 2.26765775680542
+      },
+      {
+        "type": "mouse_move",
+        "x": 1368,
+        "y": 489,
+        "time": 2.3695321083068848
+      },
+      {
+        "type": "mouse_move",
+        "x": 1348,
+        "y": 551,
+        "time": 2.470505714416504
+      },
+      {
+        "type": "mouse_move",
+        "x": 1342,
+        "y": 643,
+        "time": 2.571528673171997
+      },
+      {
+        "type": "mouse_move",
+        "x": 1346,
+        "y": 688,
+        "time": 2.6715314388275146
+      },
+      {
+        "type": "mouse_move",
+        "x": 1348,
+        "y": 744,
+        "time": 2.7725231647491455
+      },
+      {
+        "type": "mouse_move",
+        "x": 1340,
+        "y": 789,
+        "time": 2.8735270500183105
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "a",
+        "time": 2.887787342071533
+      },
+      {
+        "type": "mouse_move",
+        "x": 1337,
+        "y": 794,
+        "time": 2.8885245323181152
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "d",
+        "time": 2.90177059173584
+      },
+      {
+        "type": "mouse_move",
+        "x": 1334,
+        "y": 798,
+        "time": 2.9035189151763916
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "s",
+        "time": 2.9036712646484375
+      },
+      {
+        "type": "mouse_move",
+        "x": 1333,
+        "y": 798,
+        "time": 2.9045071601867676
+      },
+      {
+        "type": "mouse_move",
+        "x": 1322,
+        "y": 810,
+        "time": 3.0085227489471436
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "s",
+        "time": 3.043757200241089
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "a",
+        "time": 3.047783374786377
+      },
+      {
+        "type": "mouse_move",
+        "x": 1320,
+        "y": 810,
+        "time": 3.0485193729400635
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "d",
+        "time": 3.049736261367798
+      },
+      {
+        "type": "mouse_move",
+        "x": 1320,
+        "y": 810,
+        "time": 3.0546746253967285
+      },
+      {
+        "type": "mouse_move",
+        "x": 1306,
+        "y": 809,
+        "time": 3.1576361656188965
+      },
+      {
+        "type": "mouse_move",
+        "x": 1301,
+        "y": 806,
+        "time": 3.3037965297698975
+      },
+      {
+        "type": "mouse_move",
+        "x": 1299,
+        "y": 804,
+        "time": 3.407846450805664
+      },
+      {
+        "type": "mouse_move",
+        "x": 1295,
+        "y": 800,
+        "time": 3.5186617374420166
+      },
+      {
+        "type": "mouse_move",
+        "x": 1295,
+        "y": 798,
+        "time": 3.62070631980896
+      },
+      {
+        "type": "mouse_move",
+        "x": 1294,
+        "y": 795,
+        "time": 3.7247073650360107
+      },
+      {
+        "type": "mouse_move",
+        "x": 1311,
+        "y": 598,
+        "time": 3.8256335258483887
+      },
+      {
+        "type": "mouse_move",
+        "x": 1308,
+        "y": 469,
+        "time": 3.9276316165924072
+      },
+      {
+        "type": "mouse_move",
+        "x": 1306,
+        "y": 454,
+        "time": 4.06573486328125
+      },
+      {
+        "type": "mouse_move",
+        "x": 1301,
+        "y": 587,
+        "time": 4.16662859916687
+      },
+      {
+        "type": "mouse_move",
+        "x": 1303,
+        "y": 635,
+        "time": 4.294781446456909
+      },
+      {
+        "type": "mouse_move",
+        "x": 1317,
+        "y": 605,
+        "time": 4.395662784576416
+      },
+      {
+        "type": "mouse_move",
+        "x": 1314,
+        "y": 510,
+        "time": 4.496706247329712
+      },
+      {
+        "type": "mouse_move",
+        "x": 1295,
+        "y": 478,
+        "time": 4.600769996643066
+      },
+      {
+        "type": "mouse_move",
+        "x": 1292,
+        "y": 470,
+        "time": 4.703662872314453
+      },
+      {
+        "type": "mouse_move",
+        "x": 1284,
+        "y": 453,
+        "time": 4.8046345710754395
+      }
+    ],
+    "hotkey": "ctrl+shift+1",
+    "created": "2025-11-26 22:26"
+  },
+  "2": {
+    "actions": [
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "left windows",
+        "time": 4.217848777770996
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "left windows",
+        "time": 4.342779874801636
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "left windows",
+        "time": 4.618748188018799
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "left windows",
+        "time": 4.73074746131897
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "left windows",
+        "time": 5.025750160217285
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "left windows",
+        "time": 5.133778810501099
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "left windows",
+        "time": 5.605821132659912
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "left windows",
+        "time": 5.730793237686157
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "left windows",
+        "time": 6.074828624725342
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "left windows",
+        "time": 6.1978394985198975
+      }
+    ],
+    "hotkey": "ctrl+shift+1",
+    "created": "2025-11-26 22:26"
+  },
+  "3": {
+    "actions": [
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "left windows",
+        "time": 1.0449450016021729
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "left windows",
+        "time": 1.159984827041626
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "f",
+        "time": 1.8499958515167236
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "f",
+        "time": 1.9699068069458008
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "i",
+        "time": 2.0918986797332764
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "i",
+        "time": 2.1799120903015137
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "r",
+        "time": 2.271911382675171
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "e",
+        "time": 2.3609120845794678
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "r",
+        "time": 2.3789167404174805
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "e",
+        "time": 2.4539074897766113
+      },
+      {
+        "type": "keyboard",
+        "action": "down",
+        "key": "enter",
+        "time": 3.0270655155181885
+      },
+      {
+        "type": "keyboard",
+        "action": "up",
+        "key": "enter",
+        "time": 3.1169557571411133
+      },
+      {
+        "type": "mouse_move",
+        "x": 1261,
+        "y": 437,
+        "time": 4.236122369766235
+      },
+      {
+        "type": "mouse_move",
+        "x": 1589,
+        "y": 309,
+        "time": 4.337042570114136
+      },
+      {
+        "type": "mouse_move",
+        "x": 1919,
+        "y": 89,
+        "time": 4.438086748123169
+      },
+      {
+        "type": "mouse_move",
+        "x": 1880,
+        "y": 50,
+        "time": 4.539028644561768
+      },
+      {
+        "type": "mouse_move",
+        "x": 1801,
+        "y": 34,
+        "time": 4.64203405380249
+      },
+      {
+        "type": "mouse_move",
+        "x": 1800,
+        "y": 29,
+        "time": 4.745081186294556
+      },
+      {
+        "type": "mouse_move",
+        "x": 1800,
+        "y": 29,
+        "time": 4.9451799392700195
+      },
+      {
+        "type": "mouse_move",
+        "x": 1775,
+        "y": 37,
+        "time": 5.046027183532715
+      },
+      {
+        "type": "mouse_move",
+        "x": 1402,
+        "y": 247,
+        "time": 5.147052526473999
+      },
+      {
+        "type": "mouse_move",
+        "x": 1145,
+        "y": 490,
+        "time": 5.247072458267212
+      },
+      {
+        "type": "mouse_move",
+        "x": 1209,
+        "y": 576,
+        "time": 5.348074197769165
+      },
+      {
+        "type": "mouse_move",
+        "x": 1265,
+        "y": 659,
+        "time": 5.449020624160767
+      },
+      {
+        "type": "mouse_move",
+        "x": 1331,
+        "y": 555,
+        "time": 5.55001163482666
+      },
+      {
+        "type": "mouse_move",
+        "x": 1332,
+        "y": 414,
+        "time": 5.719146490097046
+      }
+    ],
+    "hotkey": "ctrl+shift+1",
+    "created": "2025-11-26 22:27"
+  }
+}
