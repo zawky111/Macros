@@ -30,6 +30,8 @@ class ParticleEffect:
             self.canvas.delete(particle['id'])
             if 'shadow_id' in particle:
                 self.canvas.delete(particle['shadow_id'])
+            if 'glow_id' in particle and particle['glow_id']:
+                self.canvas.delete(particle['glow_id'])
         self.particles = []
 
     def create_particles(self):
@@ -38,35 +40,45 @@ class ParticleEffect:
 
         for _ in range(self.max_particles):
             if self.effect_type == 'snow':
-                # 3D эффект - разные слои глубины
-                depth = random.uniform(0.3, 1.0)  # 0.3 = далеко, 1.0 = близко
-                size = int(3 + depth * 5)  # Размер зависит от глубины
+                # Мягкий снег - разные слои глубины
+                depth = random.uniform(0.3, 1.0)
+                size = int(3 + depth * 4)
+                pastel_colors = ['#fff4fb', '#ffe6fb', '#f9f0ff', '#fbe8ff']
 
                 particle = {
                     'x': random.randint(0, width),
                     'y': random.randint(-height, 0),
                     'size': size,
-                    'speed': 1 + depth * 2,  # Ближе = быстрее
+                    'speed': 0.6 + depth * 1.6,
                     'depth': depth,
-                    'swing': random.uniform(-1, 1),  # Покачивание
-                    'swing_offset': random.uniform(0, 6.28),  # Смещение анимации
-                    'id': None
+                    'swing': random.uniform(0.2, 0.8),
+                    'swing_offset': random.uniform(0, 6.28),
+                    'drift': random.uniform(-0.3, 0.3),
+                    'twinkle_speed': random.uniform(0.8, 1.6),
+                    'twinkle_phase': random.uniform(0, 6.28),
+                    'id': None,
+                    'glow_id': None
                 }
 
-                # Tokyo Ghoul - красные капли крови
-                if depth > 0.7:
-                    color = '#cc0000'  # Яркая кровь
-                elif depth > 0.5:
-                    color = '#990000'  # Средняя
-                else:
-                    color = '#660000'  # Темная кровь
+                color = random.choice(pastel_colors)
+                glow_color = '#ffffff' if depth > 0.7 else '#ffeefb'
+
+                # Небольшое свечение вокруг снежинки
+                glow_size = particle['size'] + int(2 + depth * 2)
+                particle['glow_id'] = self.canvas.create_oval(
+                    particle['x'] - glow_size // 2,
+                    particle['y'] - glow_size // 2,
+                    particle['x'] + glow_size // 2,
+                    particle['y'] + glow_size // 2,
+                    fill=glow_color, outline=''
+                )
 
                 particle['id'] = self.canvas.create_oval(
-                    particle['x'], particle['y'],
-                    particle['x'] + particle['size'],
-                    particle['y'] + particle['size'],
-                    fill=color, outline=color,
-                    stipple='gray50' if depth < 0.6 else ''  # Дальние частицы полупрозрачные
+                    particle['x'] - particle['size'] // 2,
+                    particle['y'] - particle['size'] // 2,
+                    particle['x'] + particle['size'] // 2,
+                    particle['y'] + particle['size'] // 2,
+                    fill=color, outline=''
                 )
             else:  # rain - 3D дождь
                 depth = random.uniform(0.4, 1.0)
@@ -118,20 +130,37 @@ class ParticleEffect:
 
         for particle in self.particles:
             if self.effect_type == 'snow':
-                # Покачивание снежинок
-                swing_x = math.sin(time_offset + particle['swing_offset']) * particle['swing'] * 20
+                # Мягкое покачивание снежинок
+                swing = math.sin(time_offset + particle['swing_offset']) * particle['swing'] * 15
+                particle['x'] += particle.get('drift', 0)
                 particle['y'] += particle['speed']
 
                 if particle['y'] > height:
                     particle['y'] = -particle['size']
                     particle['x'] = random.randint(0, width)
+                    particle['drift'] = random.uniform(-0.3, 0.3)
+                    particle['twinkle_phase'] = random.uniform(0, 6.28)
+                    particle['swing_offset'] = random.uniform(0, 6.28)
 
-                self.canvas.coords(
-                    particle['id'],
-                    particle['x'] + swing_x, particle['y'],
-                    particle['x'] + swing_x + particle['size'],
-                    particle['y'] + particle['size']
+                twinkle = 0.85 + 0.15 * math.sin(
+                    time_offset * particle['twinkle_speed'] + particle['twinkle_phase']
                 )
+                current_size = max(2, particle['size'] * twinkle)
+                glow_size = current_size + int(2 + particle['depth'] * 2)
+
+                x1 = particle['x'] + swing - current_size / 2
+                y1 = particle['y'] - current_size / 2
+                x2 = x1 + current_size
+                y2 = y1 + current_size
+
+                if particle.get('glow_id'):
+                    gx1 = particle['x'] + swing - glow_size / 2
+                    gy1 = particle['y'] - glow_size / 2
+                    gx2 = gx1 + glow_size
+                    gy2 = gy1 + glow_size
+                    self.canvas.coords(particle['glow_id'], gx1, gy1, gx2, gy2)
+
+                self.canvas.coords(particle['id'], x1, y1, x2, y2)
             else:  # rain
                 particle['y'] += particle['speed']
 
@@ -245,19 +274,29 @@ class AnimeDialog(tk.Toplevel):
         return colors.get(color, color)
 
     def create_sparkles(self):
-        canvas = tk.Canvas(self, width=400, height=250,
-                          bg='#2a1f3d', highlightthickness=0)
-        canvas.place(x=0, y=0)
-        canvas.lower()
+        self.sparkle_canvas = tk.Canvas(self, width=400, height=250,
+                                       bg='#2a1f3d', highlightthickness=0)
+        self.sparkle_canvas.place(x=0, y=0, relwidth=1, relheight=1)
+        self.sparkle_canvas.lower()
 
         sparkles = ['✨', '⭐', '💫', '🌟']
         for _ in range(8):
             x = random.randint(20, 380)
             y = random.randint(20, 230)
             sparkle = random.choice(sparkles)
-            canvas.create_text(x, y, text=sparkle,
-                             font=('Segoe UI Emoji', 12),
-                             fill='#a78bfa')
+            self.sparkle_canvas.create_text(x, y, text=sparkle,
+                                            font=('Segoe UI Emoji', 12),
+                                            fill='#a78bfa')
+
+        # Ensure sparkles stay in the background on Windows
+        self.after(0, self._lift_dialog_content)
+
+    def _lift_dialog_content(self):
+        if hasattr(self, 'sparkle_canvas'):
+            self.sparkle_canvas.lower()
+            for child in self.winfo_children():
+                if child is not self.sparkle_canvas:
+                    child.lift()
 
     def on_result(self, value):
         self.result = value
@@ -524,9 +563,9 @@ class MacroManager:
         # BIG Recording button
         self.rec_button = self.create_gradient_button(
             rec_section, "🔴 НАЧАТЬ ЗАПИСЬ",
-            self.toggle_recording, '#cc0000', '#ff0000'
+            self.toggle_recording, '#cc0000', '#ff0000',
+            pady=15, padx=20, fill='x'
         )
-        self.rec_button.pack(pady=15, padx=20, fill='x')
 
         self.status_label = tk.Label(rec_section, text="⚠️ ГОТОВ К ЗАПИСИ",
                                     bg='#1a1a1a', fg='#666666',
@@ -561,9 +600,9 @@ class MacroManager:
         # Save button
         self.save_button = self.create_gradient_button(
             rec_section, "💾 СОХРАНИТЬ",
-            self.save_current_macro, '#333333', '#555555'
+            self.save_current_macro, '#333333', '#555555',
+            pady=10, padx=20, fill='x'
         )
-        self.save_button.pack(pady=10, padx=20, fill='x')
         self.save_button.config(state='disabled')
 
         # Separator
@@ -574,16 +613,16 @@ class MacroManager:
         control_section.pack(fill='x', pady=(0, 15))
 
         self.create_gradient_button(control_section, "▶️ ЗАПУСТИТЬ",
-                                    self.play_macro, '#333333', '#555555').pack(
-                                        pady=5, padx=20, fill='x')
+                                    self.play_macro, '#333333', '#555555',
+                                    pady=5, padx=20, fill='x')
 
         self.create_gradient_button(control_section, "🗑️ УДАЛИТЬ",
-                                    self.delete_macro, '#cc0000', '#ff0000').pack(
-                                        pady=5, padx=20, fill='x')
+                                    self.delete_macro, '#cc0000', '#ff0000',
+                                    pady=5, padx=20, fill='x')
 
         self.create_gradient_button(control_section, "💀 УДАЛИТЬ ВСЁ",
-                                    self.delete_all_macros, '#660000', '#990000').pack(
-                                        pady=5, padx=20, fill='x')
+                                    self.delete_all_macros, '#660000', '#990000',
+                                    pady=5, padx=20, fill='x')
 
         # Separator
         self.create_separator(frame)
@@ -593,16 +632,16 @@ class MacroManager:
         file_section.pack(fill='x')
 
         self.create_gradient_button(file_section, "💾 Сохранить",
-                                    self.save_macros_silent, '#ffd93d', '#ffed4e').pack(
-                                        pady=5, padx=20, fill='x')
+                                    self.save_macros_silent, '#ffd93d', '#ffed4e',
+                                    pady=5, padx=20, fill='x')
 
         self.create_gradient_button(file_section, "📂 Загрузить",
-                                    self.load_macros_file, '#6bcf7f', '#8ae99c').pack(
-                                        pady=5, padx=20, fill='x')
+                                    self.load_macros_file, '#6bcf7f', '#8ae99c',
+                                    pady=5, padx=20, fill='x')
 
         self.create_gradient_button(file_section, "📤 Экспорт",
-                                    self.export_macros, '#a78bfa', '#c4a7e7').pack(
-                                        pady=5, padx=20, fill='x')
+                                    self.export_macros, '#a78bfa', '#c4a7e7',
+                                    pady=5, padx=20, fill='x')
 
         return frame
 
@@ -649,8 +688,13 @@ class MacroManager:
         container.entry = entry
         return container
 
-    def create_gradient_button(self, parent, text, command, color1, color2):
-        btn_frame = tk.Frame(parent, bg=color1, relief='solid', bd=1, highlightbackground='#000000')
+    def create_gradient_button(self, parent, text, command, color1, color2, **pack_options):
+        btn_frame = tk.Frame(parent, bg=color1, relief='solid', bd=1,
+                             highlightbackground='#000000')
+        if pack_options:
+            btn_frame.pack(**pack_options)
+        else:
+            btn_frame.pack(fill='x', padx=20, pady=5)
 
         btn = tk.Button(btn_frame, text=text, command=command,
                        bg=color1, fg='#ffffff',
@@ -787,6 +831,7 @@ class MacroManager:
 
         def record():
             start_time = time.time()
+            last_mouse_move = {'time': None, 'x': None, 'y': None}
 
             def on_keyboard_event(event):
                 if self.is_recording:
@@ -809,16 +854,38 @@ class MacroManager:
                             'time': time.time() - start_time
                         })
                     elif isinstance(event, mouse.MoveEvent):
-                        # Record mouse moves more frequently for smoother playback
-                        if len(self.current_recording) == 0 or \
-                           self.current_recording[-1]['type'] != 'mouse_move' or \
-                           time.time() - start_time - self.current_recording[-1]['time'] > 0.05:
-                            self.current_recording.append({
-                                'type': 'mouse_move',
-                                'x': event.x,
-                                'y': event.y,
-                                'time': time.time() - start_time
-                            })
+                        current_time = time.time() - start_time
+                        last_time = last_mouse_move['time']
+                        last_x = last_mouse_move['x']
+                        last_y = last_mouse_move['y']
+
+                        if last_time is not None:
+                            time_diff = current_time - last_time
+                            distance = math.hypot(event.x - last_x, event.y - last_y)
+
+                            if distance > 80 and time_diff > 0.06:
+                                steps = max(1, min(5, int(distance / 60)))
+                                for step in range(1, steps):
+                                    ratio = step / steps
+                                    self.current_recording.append({
+                                        'type': 'mouse_move',
+                                        'x': int(last_x + (event.x - last_x) * ratio),
+                                        'y': int(last_y + (event.y - last_y) * ratio),
+                                        'time': last_time + time_diff * ratio
+                                    })
+
+                            if time_diff < 0.01 and distance < 3:
+                                return
+
+                        self.current_recording.append({
+                            'type': 'mouse_move',
+                            'x': event.x,
+                            'y': event.y,
+                            'time': current_time
+                        })
+                        last_mouse_move['time'] = current_time
+                        last_mouse_move['x'] = event.x
+                        last_mouse_move['y'] = event.y
 
             keyboard.hook(on_keyboard_event)
             mouse.hook(on_mouse_event)
